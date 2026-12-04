@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mis apps">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<title>Mis apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--soft:#f4f5f8;--line:#eceef3;--ink:#1c1f26;--mute:#8a909c;
+  --accent:#2f6bff;--danger:#ff4d5e;--r:22px;
+  --font:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:calc(env(safe-area-inset-top) + 14px) max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:10px}
+h1{font-size:32px;font-weight:900;margin:0;flex:1;letter-spacing:-.5px}
+.ibtn{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.ibtn svg{width:22px;height:22px}
+.search{margin-top:12px;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 16px;height:46px}
+.search input{flex:1;border:0;background:none;outline:none;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:999px;background:var(--soft);font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff}
+.chip .n{opacity:.55;font-weight:700}
+.chip.add{background:none;border:2px dashed var(--line);color:var(--mute)}
+
+/* Contenido */
+main{padding:6px max(18px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));max-width:1100px;margin:0 auto}
+.fhead{display:flex;align-items:center;gap:8px;margin:10px 0 12px;min-height:36px}
+.fhead h2{margin:0;font-size:20px;font-weight:900;flex:1}
+.fhead button{font-weight:800;color:var(--accent);padding:8px 10px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative;
+  box-shadow:0 2px 10px rgba(20,30,60,.04);transition:transform .15s}
+.card:active{transform:scale(.97)}
+.prev{position:relative;aspect-ratio:3/4;background:var(--soft);overflow:hidden;border-bottom:1.5px solid var(--line)}
+.prev iframe{position:absolute;top:0;left:0;width:390px;height:520px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.prev .ph{position:absolute;inset:0;display:grid;place-items:center}
+.ava{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;flex:none}
+.body{padding:12px 12px 14px;display:flex;gap:10px;align-items:flex-start}
+.body .ava{width:34px;height:34px;font-size:15px}
+.txt{flex:1}
+.name{font-weight:900;font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desc{color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.hit{position:absolute;inset:0}
+
+/* Vista lista */
+.list .grid{grid-template-columns:minmax(0,1fr);gap:10px}
+.list .prev{display:none}
+.list .body{padding:14px 56px 14px 14px;align-items:center}
+.list .body .ava{width:46px;height:46px;font-size:19px}
+.list .more{top:50%;transform:translateY(-50%);background:var(--soft);box-shadow:none}
+
+.empty{text-align:center;padding:60px 20px;color:var(--mute)}
+.empty .big{width:84px;height:84px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 16px}
+.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:6;height:60px;padding:0 24px 0 20px;border-radius:999px;
+  background:var(--ink);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(20,30,60,.25)}
+.fab svg{width:24px;height:24px}
+
+/* Hojas (modales) */
+.scrim{position:fixed;inset:0;background:rgba(20,24,35,.35);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@media(min-width:620px){.scrim{align-items:center}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 14px;font-size:22px;font-weight:900}
+label{display:block;font-weight:800;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.in{width:100%;border:1.5px solid var(--line);background:var(--soft);border-radius:16px;padding:13px 15px;font-size:16px;outline:none}
+.in:focus{border-color:var(--accent);background:#fff}
+textarea.in{resize:vertical;min-height:84px}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.colors button.on{box-shadow:0 0 0 3px var(--ink)}
+.row{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;height:52px;border-radius:999px;font-weight:900;font-size:16px;background:var(--soft)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.del{background:#fff0f1;color:var(--danger)}
+.menu button{display:flex;width:100%;align-items:center;gap:12px;height:54px;padding:0 6px;font-weight:800;font-size:17px;border-bottom:1.5px solid var(--line)}
+.menu button:last-child{border:0}
+.menu .red{color:var(--danger)}
+.hint{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+
+/* Visor */
+.viewer{position:fixed;inset:0;z-index:30;background:#fff;display:none;flex-direction:column}
+.viewer.on{display:flex;animation:up .2s ease-out}
+.vbar{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1.5px solid var(--line)}
+.vbar .t{flex:1;font-weight:900;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.viewer iframe{flex:1;width:100%;border:0;background:#fff}
+.vnote{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:700;display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:92vw}
+.vnote a{color:#9fbcff;font-weight:900;text-decoration:none}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <h1>Mis apps</h1>
+    <button class="ibtn" id="viewBtn" aria-label="Cambiar vista"></button>
+    <button class="ibtn" id="setBtn" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    </button>
+  </div>
+  <div class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a909c" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar app" autocomplete="off">
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main id="main">
+  <div class="fhead"><h2 id="ftitle">Todas</h2><button id="fedit" hidden>Editar carpeta</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+
+<div class="viewer" id="viewer">
+  <div class="vbar">
+    <button class="ibtn" id="vClose" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="t" id="vTitle"></div>
+    <button class="ibtn" id="vReload" aria-label="Recargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    <a class="ibtn" id="vOut" target="_blank" rel="noopener" aria-label="Abrir fuera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  </div>
+  <iframe id="vFrame" allow="autoplay; microphone; camera; geolocation; fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="vnote" id="vNote">¿No carga? <a id="vNoteA" target="_blank" rel="noopener">Ábrela fuera</a></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const KEY = 'misapps.v1';
+const COLORS = ['#2f6bff','#ff6b6b','#ffb020','#22c55e','#a855f7','#14b8a6','#f472b6','#1c1f26'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+const GH = 'https://zumodepato.github.io/';
+const DEFAULTS = {
+  view: 'grid',
+  folders: [
+    { id: 'musica', name: 'Música' },
+    { id: 'madrid', name: 'Madrid' },
+    { id: 'utiles', name: 'Herramientas' },
+    { id: 'juegos', name: 'Juegos' }
+  ],
+  apps: [
+    { id: 'inbrass', name: 'In Brass', url: GH + 'IN-BRASS/', desc: 'Técnica de trompeta: escalas, flexibilidad, métodos, repertorio y la sección Ingroup.', folder: 'musica', color: '#ffb020' },
+    { id: 'protrumpet', name: 'ProTrumpet', url: GH + 'ProTrumpet/', desc: 'BRASSO: plan diario, afinador, metrónomo, coach y extractos orquestales.', folder: 'musica', color: '#1c1f26' },
+    { id: 'ingroup', name: 'Ingroup', url: GH + 'InGroup/', desc: 'Juego de afinación para viento metal: intervalos, acordes en grupo y embocadura.', folder: 'musica', color: '#22c55e' },
+    { id: 'bluechanges', name: 'Blue Changes', url: 'https://blue-changes.bluechangesapp.workers.dev/', desc: 'Play-along de jazz tipo iReal Pro (con licencia).', folder: 'musica', color: '#2f6bff' },
+    { id: 'tbols', name: 'Tbols', url: GH + 'TBols/', desc: 'Control de bolos: agrupación, fecha, lo que me deben y calendario.', folder: 'musica', color: '#a855f7' },
+    { id: 'cabinochas', name: 'Cabinochas', url: GH + 'CABINOCHAS-/', desc: 'Reserva de cabinas de estudio del RCSMM.', folder: 'musica', color: '#ff6b6b' },
+    { id: 'tdmaps', name: 'TDMAPS', url: GH + 'TDMAPS/', desc: 'Transporte de Madrid con buses de la EMT en tiempo real.', folder: 'madrid', color: '#14b8a6' },
+    { id: 'datazo', name: 'Datazo', url: GH + 'DATAZOS/', desc: 'Datos curiosos de Madrid según dónde estás y qué día es.', folder: 'madrid', color: '#f472b6' },
+    { id: 'notaru', name: 'Notaru', url: GH + 'Notaru/', desc: 'Cuaderno de escritura a mano para iPad, pensado para músicos.', folder: 'utiles', color: '#2f6bff' },
+    { id: 'georu', name: 'GeoRu', url: GH + 'GeoFamily/', desc: 'Panel con la ubicación de la familia.', folder: 'utiles', color: '#22c55e' },
+    { id: 'insta', name: 'Instagram', url: GH + 'instagramn-t/', desc: 'Quién no me sigue de vuelta en Instagram.', folder: 'utiles', color: '#f472b6' },
+    { id: 'lector', name: 'Lector overlay', url: GH + 'lector-overlay/', desc: '', folder: 'utiles', color: '#1c1f26' },
+    { id: 'queprefieres', name: '¿Qué prefieres?', url: GH + 'Que-prefieres/', desc: 'Juego mega random de “qué prefieres” para jugar en grupo.', folder: 'juegos', color: '#ffb020' }
+  ]
+};
+let S = JSON.parse(JSON.stringify(DEFAULTS));
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+let cur = 'all', query = '';
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar'); } };
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
+
+const normUrl = u => { u = (u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return u; };
+const nameFromUrl = u => {
+  try { const x = new URL(u); const parts = x.pathname.split('/').filter(Boolean);
+    let n = parts.length ? parts[parts.length - 1].replace(/\.html?$/, '') : x.hostname.split('.')[0];
+    if (n === 'index') n = parts[parts.length - 2] || x.hostname.split('.')[0];
+    n = n.replace(/[-_]+/g, ' ').trim(); return n.charAt(0).toUpperCase() + n.slice(1);
+  } catch (e) { return ''; }
+};
+const host = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + (x.pathname.length > 1 ? x.pathname.replace(/\/$/, '') : ''); } catch (e) { return u; } };
+const initial = n => (n || '?').trim().charAt(0).toUpperCase();
+const folderName = id => (S.folders.find(f => f.id === id) || {}).name;
+
+/* ---------- Render ---------- */
+function renderChips() {
+  const count = id => S.apps.filter(a => id === 'all' || a.folder === id).length;
+  const items = [{ id: 'all', name: 'Todas' }, ...S.folders];
+  $('chips').innerHTML = items.map(f =>
+    `<button class="chip ${cur === f.id ? 'on' : ''}" data-f="${esc(f.id)}">${esc(f.name)} <span class="n">${count(f.id)}</span></button>`
+  ).join('') + `<button class="chip add" id="addFolder">+ Carpeta</button>`;
+}
+
+function render() {
+  if (cur !== 'all' && !S.folders.some(f => f.id === cur)) cur = 'all';
+  renderChips();
+  document.body.classList.toggle('list', S.view === 'list');
+  $('viewBtn').innerHTML = S.view === 'list'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';
+  $('ftitle').textContent = cur === 'all' ? 'Todas' : folderName(cur);
+  $('fedit').hidden = cur === 'all';
+
+  const q = query.toLowerCase();
+  const list = S.apps.filter(a => (cur === 'all' || a.folder === cur) &&
+    (!q || (a.name + ' ' + a.desc + ' ' + a.url).toLowerCase().includes(q)));
+
+  $('grid').innerHTML = list.map(a => `
+    <div class="card" data-id="${esc(a.id)}">
+      <div class="prev">
+        <div class="ph"><div class="ava" style="background:${esc(a.color)}">${esc(initial(a.name))}</div></div>
+        ${S.view === 'grid' ? `<iframe loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" sandbox="allow-scripts allow-same-origin" src="${esc(a.url)}"></iframe>` : ''}
+      </div>
+      <div class="body">
+        <div class="ava" style="background:${esc(a.color)}">${esc(initial(a.name))}</div>
+        <div class="txt"><div class="name">${esc(a.name)}</div><div class="desc">${esc(a.desc || host(a.url))}</div></div>
+      </div>
+      <button class="hit" data-open="${esc(a.id)}" aria-label="Abrir ${esc(a.name)}"></button>
+      <button class="more" data-more="${esc(a.id)}" aria-label="Opciones"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1c1f26"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </div>`).join('');
+  scalePreviews();
+
+  const empty = $('empty');
+  if (list.length) { empty.hidden = true; return; }
+  empty.hidden = false;
+  empty.innerHTML = query
+    ? `<b>Nada por aquí</b>No hay apps que coincidan con “${esc(query)}”.`
+    : `<div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8a909c" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2.5"/><rect x="13" y="4" width="7" height="7" rx="2.5"/><rect x="4" y="13" width="7" height="7" rx="2.5"/><path d="M16.5 13.5v6M13.5 16.5h6" stroke-linecap="round"/></svg></div>
+       <b>${cur === 'all' ? 'Aún no hay apps' : 'Carpeta vacía'}</b>Pulsa “Añadir” y pega el link de una app.`;
+}
+
+function scalePreviews() {
+  document.querySelectorAll('.prev').forEach(p => {
+    const f = p.querySelector('iframe'); if (!f) return;
+    f.style.transform = `scale(${p.clientWidth / 390})`;
+  });
+}
+const ro = new ResizeObserver(scalePreviews); ro.observe($('grid'));
+
+/* ---------- Hojas ---------- */
+const openSheet = html => { $('sheet').innerHTML = '<div class="grab"></div>' + html; $('scrim').classList.add('on'); };
+const closeSheet = () => $('scrim').classList.remove('on');
+$('scrim').addEventListener('click', e => { if (e.target === $('scrim')) closeSheet(); });
+
+function folderOptions(sel) {
+  return `<option value="">Sin carpeta</option>` +
+    S.folders.map(f => `<option value="${esc(f.id)}" ${f.id === sel ? 'selected' : ''}>${esc(f.name)}</option>`).join('') +
+    `<option value="__new">+ Nueva carpeta…</option>`;
+}
+
+function appForm(app) {
+  const a = app || { url: '', name: '', desc: '', folder: cur === 'all' ? '' : cur, color: COLORS[S.apps.length % COLORS.length] };
+  let color = a.color, nameTouched = !!app;
+  openSheet(`
+    <h3>${app ? 'Editar app' : 'Nueva app'}</h3>
+    <form id="af">
+      <label for="fUrl">Link</label>
+      <input class="in" id="fUrl" type="url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://tuusuario.github.io/tu-app" value="${esc(a.url)}" required>
+      <label for="fName">Nombre</label>
+      <input class="in" id="fName" placeholder="Nombre de la app" value="${esc(a.name)}" maxlength="40">
+      <label for="fDesc">Descripción</label>
+      <textarea class="in" id="fDesc" placeholder="¿Para qué sirve?" maxlength="200">${esc(a.desc)}</textarea>
+      <label for="fFolder">Carpeta</label>
+      <select class="in" id="fFolder">${folderOptions(a.folder)}</select>
+      <input class="in" id="fNewF" placeholder="Nombre de la nueva carpeta" style="margin-top:8px" hidden>
+      <label>Color</label>
+      <div class="colors" id="fCol">${COLORS.map(c => `<button type="button" data-c="${c}" class="${c === color ? 'on' : ''}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>
+      <div class="row">
+        ${app ? '<button type="button" class="btn del" id="fDel">Borrar</button>' : '<button type="button" class="btn" id="fCancel">Cancelar</button>'}
+        <button class="btn pri">${app ? 'Guardar' : 'Añadir'}</button>
+      </div>
+    </form>`);
+  const url = $('fUrl'), name = $('fName');
+  if (!app) setTimeout(() => url.focus(), 250);
+  name.addEventListener('input', () => nameTouched = true);
+  url.addEventListener('input', () => { if (!nameTouched) name.value = nameFromUrl(normUrl(url.value)); });
+  $('fFolder').addEventListener('change', e => { $('fNewF').hidden = e.target.value !== '__new'; if (!$('fNewF').hidden) $('fNewF').focus(); });
+  $('fCol').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; color = b.dataset.c; $('fCol').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+  if ($('fCancel')) $('fCancel').onclick = closeSheet;
+  if ($('fDel')) { let armed = false; $('fDel').onclick = () => {
+    if (!armed) { armed = true; $('fDel').textContent = '¿Seguro?'; return; }
+    S.apps = S.apps.filter(x => x.id !== app.id); save(); closeSheet(); render(); toast('App borrada');
+  }; }
+  $('af').addEventListener('submit', e => {
+    e.preventDefault();
+    const u = normUrl(url.value); if (!u) return;
+    let folder = $('fFolder').value;
+    if (folder === '__new') {
+      const n = $('fNewF').value.trim();
+      if (n) { const f = { id: uid(), name: n }; S.folders.push(f); folder = f.id; } else folder = '';
+    }
+    const data = { url: u, name: name.value.trim() || nameFromUrl(u) || 'App', desc: $('fDesc').value.trim(), folder, color };
+    if (app) Object.assign(app, data); else S.apps.push({ id: uid(), ...data });
+    save(); closeSheet(); render(); toast(app ? 'Guardado' : 'App añadida');
+  });
+}
+
+function appMenu(app) {
+  const i = S.apps.indexOf(app);
+  openSheet(`
+    <h3>${esc(app.name)}</h3>
+    <div class="menu">
+      <button data-a="open">Abrir aquí</button>
+      <button data-a="out">Abrir en Safari</button>
+      <button data-a="edit">Editar</button>
+      <button data-a="up" ${i === 0 ? 'disabled style="opacity:.35"' : ''}>Subir</button>
+      <button data-a="down" ${i === S.apps.length - 1 ? 'disabled style="opacity:.35"' : ''}>Bajar</button>
+      <button data-a="copy">Copiar link</button>
+    </div>`);
+  $('sheet').querySelector('.menu').addEventListener('click', e => {
+    const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'open') { closeSheet(); openViewer(app); }
+    if (a === 'out') { closeSheet(); window.open(app.url, '_blank', 'noopener'); }
+    if (a === 'edit') appForm(app);
+    if (a === 'up' || a === 'down') {
+      const j = a === 'up' ? i - 1 : i + 1; [S.apps[i], S.apps[j]] = [S.apps[j], S.apps[i]];
+      save(); closeSheet(); render();
+    }
+    if (a === 'copy') { navigator.clipboard?.writeText(app.url).then(() => toast('Link copiado'), () => toast('No se pudo copiar')); closeSheet(); }
+  });
+}
+
+function folderForm(folder) {
+  openSheet(`
+    <h3>${folder ? 'Editar carpeta' : 'Nueva carpeta'}</h3>
+    <form id="ff">
+      <label for="ffName">Nombre</label>
+      <input class="in" id="ffName" value="${esc(folder?.name || '')}" placeholder="Ej. Música, Juegos, Estudio" maxlength="30" required>
+      ${folder ? '<p class="hint">Si la borras, sus apps no se pierden: pasan a “Todas”.</p>' : ''}
+      <div class="row">
+        ${folder ? '<button type="button" class="btn del" id="ffDel">Borrar</button>' : '<button type="button" class="btn" id="ffCancel">Cancelar</button>'}
+        <button class="btn pri">${folder ? 'Guardar' : 'Crear'}</button>
+      </div>
+    </form>`);
+  setTimeout(() => $('ffName').focus(), 250);
+  if ($('ffCancel')) $('ffCancel').onclick = closeSheet;
+  if ($('ffDel')) { let armed = false; $('ffDel').onclick = () => {
+    if (!armed) { armed = true; $('ffDel').textContent = '¿Seguro?'; return; }
+    S.folders = S.folders.filter(f => f.id !== folder.id);
+    S.apps.forEach(a => { if (a.folder === folder.id) a.folder = ''; });
+    cur = 'all'; save(); closeSheet(); render(); toast('Carpeta borrada');
+  }; }
+  $('ff').addEventListener('submit', e => {
+    e.preventDefault(); const n = $('ffName').value.trim(); if (!n) return;
+    if (folder) folder.name = n; else { const f = { id: uid(), name: n }; S.folders.push(f); cur = f.id; }
+    save(); closeSheet(); render();
+  });
+}
+
+function settings() {
+  openSheet(`
+    <h3>Copia de seguridad</h3>
+    <p class="hint" style="margin-top:-6px">Tus apps se guardan en este dispositivo. Copia el código para pasarlas a otro (iPhone ↔ PC) o guardarlas por si acaso.</p>
+    <label for="bk">Código</label>
+    <textarea class="in" id="bk" style="min-height:120px;font-size:13px">${esc(JSON.stringify({ apps: S.apps, folders: S.folders }))}</textarea>
+    <div class="row">
+      <button class="btn" id="bkCopy">Copiar</button>
+      <button class="btn pri" id="bkLoad">Importar</button>
+    </div>
+    <p class="hint">Para importar, pega aquí un código y pulsa Importar (sustituye lo que tienes).</p>`);
+  $('bkCopy').onclick = () => navigator.clipboard?.writeText($('bk').value).then(() => toast('Copiado'), () => { $('bk').select(); toast('Selecciona y copia'); });
+  $('bkLoad').onclick = () => {
+    try {
+      const d = JSON.parse($('bk').value);
+      if (!Array.isArray(d.apps) || !Array.isArray(d.folders)) throw 0;
+      S.apps = d.apps.filter(a => a && a.url).map(a => ({ id: a.id || uid(), url: normUrl(a.url), name: String(a.name || nameFromUrl(a.url)), desc: String(a.desc || ''), folder: a.folder || '', color: COLORS.includes(a.color) ? a.color : COLORS[0] }));
+      S.folders = d.folders.filter(f => f && f.id && f.name).map(f => ({ id: String(f.id), name: String(f.name) }));
+      cur = 'all'; save(); closeSheet(); render(); toast('Importado');
+    } catch (e) { toast('Código no válido'); }
+  };
+}
+
+/* ---------- Visor ---------- */
+let current = null, noteTimer;
+function openViewer(app) {
+  current = app;
+  $('vTitle').textContent = app.name;
+  $('vOut').href = app.url; $('vNoteA').href = app.url;
+  $('vFrame').src = app.url;
+  $('vNote').hidden = false; clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => $('vNote').hidden = true, 4500);
+  $('viewer').classList.add('on');
+  history.pushState({ v: 1 }, '');
+}
+function closeViewer() { $('viewer').classList.remove('on'); $('vFrame').src = 'about:blank'; current = null; }
+$('vClose').onclick = () => { if (history.state?.v) history.back(); else closeViewer(); };
+window.addEventListener('popstate', () => { if (current) closeViewer(); });
+$('vReload').onclick = () => { if (current) { $('vFrame').src = 'about:blank'; setTimeout(() => $('vFrame').src = current.url, 50); } };
+
+/* ---------- Eventos ---------- */
+$('chips').addEventListener('click', e => {
+  if (e.target.closest('#addFolder')) return folderForm();
+  const c = e.target.closest('[data-f]'); if (!c) return;
+  cur = c.dataset.f; render();
+});
+$('grid').addEventListener('click', e => {
+  const m = e.target.closest('[data-more]'); if (m) return appMenu(S.apps.find(a => a.id === m.dataset.more));
+  const o = e.target.closest('[data-open]'); if (o) openViewer(S.apps.find(a => a.id === o.dataset.open));
+});
+$('fab').onclick = () => appForm();
+$('fedit').onclick = () => folderForm(S.folders.find(f => f.id === cur));
+$('viewBtn').onclick = () => { S.view = S.view === 'list' ? 'grid' : 'list'; save(); render(); };
+$('setBtn').onclick = settings;
+$('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
+
+/* Icono para la pantalla de inicio */
+try {
+  const c = document.createElement('canvas'); c.width = c.height = 180; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 180, 180);
+  const cols = ['#2f6bff', '#ff6b6b', '#ffb020', '#22c55e'];
+  [[34, 34], [96, 34], [34, 96], [96, 96]].forEach(([a, b], i) => { x.fillStyle = cols[i]; x.beginPath(); x.roundRect(a, b, 50, 50, 18); x.fill(); });
+  $('touchIcon').href = c.toDataURL('image/png');
+} catch (e) {}
+
+render();
+}
+</script>
+</body>
+</html>
