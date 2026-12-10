@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mecheros</title>
+<meta name="referrer" content="no-referrer"><meta name="claude:search" content="Catálogo de mecheros y encendedores de todo tipo: desechables, de gasolina, sopletes jet, eléctricos de arco y plasma, de pipa, vintage y de lujo. Se filtra por tipo, se busca por nombre y se ordena por precio o rareza, con fotos reales en Google Imágenes y enlaces a Amazon, AliExpress, eBay y Wallapop. Diseño en azul cobalto con llama amarilla, tarjetas con dibujo de cada mechero y favoritos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vitrina de estanco, directa y con chispa
+   IDEA: el expositor giratorio de mecheros del estanco, cada uno en su hueco
+   PICTURE: la propia vitrina; cada tarjeta lleva el dibujo del mechero con su llama
+   COLOUR and TYPE: cobalto de llama de soplete, blanco, amarillo llama; Big Shoulders (rótulo de caja de cerillas) + Work Sans
+   LAYOUT: cabecera cobalto con buscador y filtros, rejilla de tarjetas debajo, ficha en diálogo */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1020);--card:light-dark(#fff,#141b33);--ink:light-dark(#0d1430,#eef1fb);--mut:light-dark(#56607e,#9aa5c7);--line:light-dark(#dfe4f1,#25304f);--co:#1d3fd1;--co2:light-dark(#1532a8,#0f1a4a);--fl:#ffb703;--fl2:#ff6b1a;--chip:light-dark(#e8ecfa,#1c2545)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.top{background:var(--co2);color:#fff;padding:28px max(5vw,16px) 22px}
+.wrap{max-width:1240px;margin:0 auto}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(38px,6vw,52px);font-weight:900;letter-spacing:.5px}
+h1 span{color:var(--fl)}
+.sub{color:#c9d3ff;margin:6px 0 0;max-width:60ch}
+.favbtn{background:transparent;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:0 16px;height:44px;font:600 15px "Work Sans";cursor:pointer;white-space:nowrap}
+.favbtn[aria-pressed=true]{background:var(--fl);color:#0d1430;border-color:var(--fl)}
+.ctr{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;margin-top:20px}
+input,select{font:16px "Work Sans";height:48px;border-radius:12px;border:0;padding:0 14px;background:#fff;color:#0d1430;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--fl);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
+.chip{flex:none;height:40px;padding:0 14px;border-radius:999px;border:0;background:#ffffff1f;color:#fff;font:500 15px "Work Sans";cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:#fff;color:var(--co2)}
+.chip b{font-weight:600;opacity:.6;margin-left:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(5vw,16px) 0}
+.bar p{margin:0;color:var(--mut);font-size:14px}
+.rf{display:flex;gap:6px;flex-wrap:wrap}
+.rf button{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Work Sans";cursor:pointer}
+.rf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:16px max(5vw,16px) 40px;max-width:calc(1240px + 10vw);margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0d143022}
+.pic{height:150px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#ffb70333,transparent 60%),var(--chip)}
+.pic svg{height:128px;width:auto}
+.pic .r{position:absolute;left:10px;top:10px}
+.pic .fv{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--mut);font-size:22px}
+.pic .fv[aria-pressed=true]{color:var(--fl2)}
+.bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ty{font-size:13px;color:var(--mut)}
+.card h3{font-size:22px;font-weight:700}
+.pr{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pr strong{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr span{font-size:13px;color:var(--mut);white-space:nowrap}
+.rar{display:inline-flex;align-items:center;gap:4px;font:600 12px "Work Sans";padding:3px 9px;border-radius:999px;white-space:nowrap}
+.r1{background:#e3e7ef;color:#3a4460}.r2{background:#d4f2dd;color:#14532d}.r3{background:#d8e3ff;color:#1532a8}.r4{background:#efdcff;color:#5b1a99}.r5{background:#ffe7a3;color:#7a3e00}
+.empty{grid-column:1/-1;text-align:center;padding:60px 10px;color:var(--mut)}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#0b1020aa}
+.dpic{height:200px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#ffb70355,transparent 60%),var(--co2)}
+.dpic svg{height:170px}
+.dbd{padding:20px 22px 22px}
+.dbd h2{font-size:34px;margin:6px 0 4px}
+.dbd p{margin:8px 0}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.meta div{background:var(--chip);border-radius:12px;padding:10px}
+.meta small{display:block;color:var(--mut);font-size:13px}
+.meta b{overflow-wrap:anywhere}button,input,select{font-family:inherit}
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.shops a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;font-weight:600;text-decoration:none;color:#fff}
+.amz{background:#232f3e}.ali{background:#e62e04}.eby{background:#0064d2}.wlp{background:#13c1ac}.pics{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--fl);color:#0d1430;margin-top:16px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+.tip{font-size:13px;color:var(--mut);margin-top:12px}
+.note{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mut)}
+.pic img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .r,.pic .fv{z-index:1}.pic .fv{background:#ffffffcc;border-radius:50%;width:38px;height:38px;right:8px;top:8px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0 4px}
+.gal figure{flex:none;margin:0;width:150px;height:150px;border-radius:12px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--chip)}
+.gal img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.gal .del{position:absolute;right:4px;top:4px;width:32px;height:32px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
+.add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.add label{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;background:var(--co);color:#fff;font-weight:600;cursor:pointer}
+.add input{display:none}.add small{color:var(--mut);font-size:13px}
+.dpic{position:relative;overflow:hidden}.dpic img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.gal figcaption{position:absolute;left:6px;bottom:6px;background:#000b;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}.pic img.ph{background:#fff}
+.zoom{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:99;cursor:zoom-out}.zoom img{max-width:96vw;max-height:92vh}
+@keyframes fl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08) translateY(-1px)}}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:fl 1.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}.card{transition:none}}
+@media(max-width:600px){.ctr{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pic{height:120px}.pic svg{height:100px}.card h3{font-size:19px}.bd{padding:10px}.pr{flex-direction:column;align-items:flex-start;gap:0}.meta{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hd">
+    <div><h1>MECHER<span>O</span>S</h1><p class="sub">Todo tipo de mecheros, de piedra a soplete, de arco a vintage. Ordena por precio o rareza y búscalos en Amazon o AliExpress.</p></div>
+    <button class="favbtn" id="favOnly" aria-pressed="false">♥ Favoritos <span id="favN">0</span></button>
+  </div>
+  <div class="ctr">
+    <input id="q" type="search" placeholder="Buscar: zippo, plasma, pipa, dupont…" aria-label="Buscar mechero">
+    <select id="sort" aria-label="Ordenar">
+      <option value="pa">Precio: más barato</option>
+      <option value="pd">Precio: más caro</option>
+      <option value="rd">Rareza: más raro</option>
+      <option value="ra">Rareza: más común</option>
+      <option value="n">Nombre A–Z</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<div class="bar"><p id="count"></p><div class="rf" id="rf"></div></div>
+<main class="grid" id="grid"></main>
+<p class="note">Precios orientativos en euros (rango habitual, diciembre 2026); cambian a diario. Cada ficha abre las fotos reales del modelo en Google Imágenes y su búsqueda en Amazon, AliExpress (ordenado por más vendidos), eBay y Wallapop.</p>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+<dialog id="dlg"><div style="position:relative"><div class="dpic" id="dpic"></div><button class="x" id="dx" aria-label="Cerrar">×</button></div><div class="dbd" id="dbd"></div></dialog>
+
+<script>
+{
+const TYPES={piedra:'Piedra / desechable',piezo:'Electrónico (piezo)',gasolina:'Gasolina',soplete:'Soplete / jet',arco:'Eléctrico (arco/plasma)',largo:'Largo / cocina',pipa:'De pipa',lujo:'Lujo',vintage:'Vintage / colección',raro:'Curiosos y novedad',super:'Supervivencia'};
+const RAR=['','Común','Poco común','Raro','Muy raro','Legendario'];
+// [nombre, tipo, min€, max€, rareza 1-5, búsqueda, descripción]
+const D=[
+['BIC Maxi','piedra',1.5,3,1,'BIC Maxi mechero','El clásico de rueda y piedra. Unas 3.000 encendidas, indestructible y en mil colores.'],
+['BIC J25 Mini','piedra',1,2,1,'BIC mini J25','La versión pequeña del BIC, cabe en cualquier bolsillo.'],
+['Clipper clásico','piedra',1.5,3,1,'Clipper mechero','Recargable y con piedra extraíble que sirve para apretar. Hay miles de diseños coleccionables.'],
+['Clipper metálico','piedra',12,22,2,'Clipper mechero metal','Carcasa de metal con el mismo mecanismo Clipper. Más peso, más duración.'],
+['Pack 50 mecheros de piedra','piedra',12,25,1,'pack 50 mecheros','Lote barato de desechables genéricos, ideal para bolos o fiestas.'],
+['Cricket electrónico','piezo',1,2,1,'Cricket mechero','Encendido piezoeléctrico sin piedra; llama regulable.'],
+['Clipper Jet','soplete',3,6,2,'Clipper jet','El formato Clipper con llama tipo soplete resistente al viento.'],
+['Zippo clásico cromado','gasolina',25,40,2,'Zippo 200 brushed chrome','El icono americano de 1933. Funciona con gasolina y tiene garantía de por vida.'],
+['Zippo Slim','gasolina',25,40,2,'Zippo slim','Versión estrecha del Zippo, más elegante y ligera.'],
+['Zippo Armor','gasolina',50,80,3,'Zippo Armor','Carcasa 1,5 veces más gruesa; admite grabados profundos.'],
+['Zippo edición limitada','gasolina',60,200,4,'Zippo edición limitada','Series numeradas y aniversarios. Algunas se revalorizan con los años.'],
+['Inserto de butano para Zippo','soplete',12,25,2,'Zippo butane insert','Convierte tu Zippo en soplete simple, doble o triple llama.'],
+['Clon tipo Zippo','gasolina',3,10,1,'mechero gasolina tipo zippo','Copias genéricas de gasolina. Baratas, pero el mecanismo dura menos.'],
+['IMCO Triplex Super','gasolina',15,30,3,'IMCO Triplex lighter','Mechero austríaco de gasolina de diseño 1950, con gatillo de un solo dedo.'],
+['Mechero de trinchera','gasolina',8,25,3,'mechero trinchera latón','Réplica de los mecheros que hacían los soldados en la Primera Guerra Mundial con casquillos.'],
+['Peanut lighter (cápsula)','gasolina',5,25,3,'peanut lighter keychain','Cápsula de rosca para llavero, estanca. Muy de nicho EDC.'],
+['Cerilla eterna','raro',2,8,2,'cerilla eterna metal gasolina','Varilla metálica con mecha que se rasca contra el lateral; funciona con gasolina.'],
+['Soplete jet simple','soplete',3,8,1,'mechero soplete jet antiviento','Llama azul a presión que aguanta el viento. El soplete básico.'],
+['Soplete doble llama','soplete',6,15,2,'mechero soplete doble llama','Dos boquillas para más potencia. Muy usado para puros.'],
+['Soplete triple llama','soplete',8,20,2,'mechero soplete triple llama','Tres chorros en abanico, enciende al instante.'],
+['Soplete cuádruple llama','soplete',10,25,2,'mechero soplete 4 llamas','Cuatro llamas, ventana de gas y a menudo cortapuros incluido.'],
+['Soplete de mesa','soplete',15,40,2,'soplete de mesa puros','Gran depósito y base estable; vive en el escritorio.'],
+['Soplete de cocina','largo',12,35,1,'soplete de cocina','Para crème brûlée, gratinar o sellar. Llama ajustable y bloqueo.'],
+['Soplete de cartucho (MAPP)','soplete',20,60,2,'soplete cartucho MAPP','Cabezal que se enrosca a una bombona: soldar, desatascar, barbacoas.'],
+['Xikar Ellipse','soplete',50,90,4,'Xikar lighter','Soplete premium de puros con garantía de por vida.'],
+['Colibri Quantum','soplete',60,140,4,'Colibri Quantum','Doble llama de lujo con encendido lateral; marca histórica británica.'],
+['Windmill Aero Jet','soplete',25,50,3,'Windmill lighter','Japonés, compacto y muy fiable a gran altitud.'],
+['Arco doble USB‑C','arco',5,20,1,'mechero eléctrico arco usb','Sin gas ni llama: dos arcos eléctricos. Se carga como el móvil.'],
+['Arco cuádruple (cruz)','arco',10,25,2,'mechero plasma 4 arcos','Cuatro arcos cruzados en X, más superficie de encendido.'],
+['Plasma con pantalla','arco',12,25,2,'mechero plasma pantalla bateria','Arco de plasma con indicador digital de batería.'],
+['Arco táctil','arco',12,30,3,'mechero arco tactil','Se enciende tocando un sensor; algunos con detector de huella.'],
+['Mechero de resistencia USB','arco',5,15,2,'mechero resistencia usb','Una espiral que se pone al rojo. Silencioso y sin llama.'],
+['Arco largo para velas','largo',6,20,1,'mechero largo arco velas','Cuello flexible y largo con arco eléctrico. Para velas profundas.'],
+['Mechero largo de barbacoa','largo',3,10,1,'mechero largo barbacoa','El de gas con cañón largo de toda la vida.'],
+['Mechero de pipa con atacador','pipa',8,30,3,'mechero pipa atacador','Llama lateral inclinada y atacador plegable incluido.'],
+['Im Corona Old Boy','pipa',100,200,4,'Im Corona Old Boy','El mechero de pipa de referencia, artesanal alemán desde 1960.'],
+['S.T. Dupont Ligne 2','lujo',400,1500,5,'ST Dupont Ligne 2','Laca china, oro o paladio y su famoso “cling” al abrirlo.'],
+['S.T. Dupont Slim 7','lujo',200,400,5,'ST Dupont Slim 7','Soplete fino y minimalista de la casa parisina.'],
+['Dunhill Rollagas','lujo',250,900,5,'Dunhill Rollagas','Diseño de 1956, hoy muy buscado en vintage.'],
+['Zippo vintage (años 40–60)','vintage',100,400,5,'Zippo vintage años 50','Modelos de guerra y de época; el código de fecha manda en el precio.'],
+['Ronson Varaflame','vintage',20,80,4,'Ronson Varaflame','Mechero de butano de los 60 y 70, todo un clásico de mercadillo.'],
+['Mechero de sobremesa de cristal','vintage',30,150,4,'mechero sobremesa vintage cristal','Pieza decorativa de salón, de cristal o mármol, años 50–70.'],
+['Llama de colores','raro',2,8,2,'mechero llama de colores','Llama verde, rosa o morada gracias a sales metálicas.'],
+['Transparente con luz','raro',2,6,2,'mechero transparente led','Con LED en la base y depósito visible.'],
+['Multiherramienta con linterna','raro',5,15,2,'mechero linterna abridor','Mechero + linterna + abrebotellas en uno.'],
+['Mechero en forma de granada','raro',5,15,2,'mechero granada','Novedad de broma con anilla de activación. Soplete por dentro.'],
+['Mechero pistola','raro',5,15,2,'mechero pistola','Se enciende al apretar el gatillo. Puramente decorativo.'],
+['Mechero solar de lupa','super',3,10,3,'mechero solar parabolico','Espejo parabólico que enciende con el sol, sin combustible.'],
+['Barra de ferrocerio','super',5,15,1,'ferrocerio supervivencia','Chispas a 3.000 °C, funciona mojado. Clásico de acampada.'],
+['Mechero de mecha (cuerda)','super',10,25,3,'mechero de mecha cuerda yesquero','Mecha de algodón que hace brasa: imbatible con viento fuerte.']
+];
+const items=D.map((d,i)=>({id:'m'+i,n:d[0],t:d[1],a:d[2],b:d[3],r:d[4],s:d[5],d:d[6]}));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('mech-fav')||'[]'))}catch(e){}
+let photos={},ASSETS=null,DB=null,cur=null;
+const purl=id=>'/_blob/'+encodeURIComponent(id);
+let st={t:'all',r:0,q:'',sort:'pa',fo:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('mech-st')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mech-fav',JSON.stringify([...fav]));localStorage.setItem('mech-st',JSON.stringify(st))}catch(e){}};
+const eur=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?2:0})+' €';
+const flame=(x,y,s,c1,c2)=>`<g class="flame"><path d="M${x} ${y}c${-9*s} ${-10*s} ${-7*s} ${-22*s} 0 ${-34*s}c${7*s} ${12*s} ${9*s} ${24*s} 0 ${34*s}z" fill="${c1}"/><path d="M${x} ${y}c${-4*s} ${-5*s} ${-3*s} ${-11*s} 0 ${-17*s}c${3*s} ${6*s} ${4*s} ${11*s} 0 ${17*s}z" fill="${c2}"/></g>`;
+const icon=t=>{
+ const Y='#ffb703',O='#ff6b1a',B='#4cc9ff',BL='#e8f7ff',M='#b9c1d6',D='#2b3352';
+ const svgs={
+ piedra:`<rect x="34" y="52" width="32" height="70" rx="9" fill="#e63946"/><rect x="34" y="40" width="32" height="16" rx="3" fill="${M}"/><circle cx="44" cy="44" r="6" fill="${D}"/>${flame(56,40,1,O,Y)}`,
+ piezo:`<rect x="34" y="52" width="32" height="70" rx="9" fill="#2a9d8f"/><rect x="34" y="40" width="32" height="16" rx="3" fill="${M}"/><rect x="38" y="58" width="24" height="12" rx="4" fill="#ffffff66"/>${flame(54,40,1,O,Y)}`,
+ gasolina:`<rect x="30" y="62" width="40" height="60" rx="6" fill="${M}"/><rect x="30" y="56" width="40" height="8" fill="#9aa3ba"/><rect x="34" y="40" width="26" height="18" rx="2" fill="none" stroke="${M}" stroke-width="3"/><circle cx="40" cy="47" r="1.6" fill="${D}"/><circle cx="47" cy="47" r="1.6" fill="${D}"/><circle cx="54" cy="47" r="1.6" fill="${D}"/>${flame(47,40,.9,O,Y)}<path d="M70 62h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#9aa3ba" stroke-width="3"/>`,
+ soplete:`<rect x="32" y="56" width="36" height="66" rx="8" fill="${D}"/><rect x="32" y="56" width="10" height="66" rx="5" fill="#ffffff22"/><rect x="40" y="44" width="20" height="14" rx="3" fill="${M}"/>${flame(50,44,.9,B,BL)}`,
+ arco:`<rect x="35" y="50" width="30" height="72" rx="8" fill="#5b2ad6"/><rect x="35" y="40" width="30" height="14" rx="3" fill="${M}"/><path d="M40 40v-8M60 40v-8" stroke="${D}" stroke-width="3"/><path class="flame" d="M40 33l5-5 4 4 4-4 4 4 3-3" fill="none" stroke="#c77dff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="100" r="5" fill="#ffffff55"/>`,
+ largo:`<rect x="16" y="96" width="44" height="24" rx="8" fill="#e76f51"/><path d="M58 104l30-50" stroke="${M}" stroke-width="7" stroke-linecap="round"/>${flame(88,52,.7,O,Y)}`,
+ pipa:`<rect x="32" y="56" width="36" height="66" rx="8" fill="#7f5539"/><path d="M60 56l8-14h-16z" fill="${M}"/><rect x="66" y="70" width="5" height="34" rx="2" fill="${M}"/><g transform="rotate(35 64 42)">${flame(64,42,.8,O,Y)}</g>`,
+ lujo:`<rect x="30" y="54" width="40" height="68" rx="4" fill="#c9a227"/><rect x="30" y="54" width="40" height="68" rx="4" fill="url(#gl)"/><path d="M30 70h40M30 106h40" stroke="#8a6d12" stroke-width="1.5"/><rect x="30" y="40" width="40" height="16" rx="3" fill="#e0bf4a"/>${flame(50,40,.9,O,Y)}<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs>`,
+ vintage:`<rect x="30" y="62" width="40" height="60" rx="6" fill="#b08968"/><path d="M38 78l12 12 12-12M38 104l12-12 12 12" stroke="#7f5539" stroke-width="2" fill="none"/><rect x="30" y="56" width="40" height="8" fill="#9c6644"/><rect x="34" y="40" width="26" height="18" rx="2" fill="none" stroke="#b08968" stroke-width="3"/>${flame(47,40,.9,O,Y)}`,
+ raro:`<circle cx="50" cy="96" r="26" fill="#3a5a40"/><path d="M50 70v-10" stroke="${M}" stroke-width="6"/><circle cx="64" cy="66" r="7" fill="none" stroke="${M}" stroke-width="3"/><path d="M30 92h40M30 104h40M50 72v48" stroke="#2d4632" stroke-width="2"/>${flame(50,58,.8,'#ff4fd8','#7dffb3')}`,
+ super:`<rect x="24" y="60" width="12" height="60" rx="5" fill="#495057"/><rect x="26" y="40" width="8" height="24" rx="3" fill="#8d6e63"/><path d="M60 118l20-58" stroke="${M}" stroke-width="6" stroke-linecap="round"/><g fill="${Y}"><circle cx="44" cy="70" r="2.5"/><circle cx="52" cy="62" r="2"/><circle cx="48" cy="54" r="1.6"/><circle cx="58" cy="70" r="1.8"/></g>`};
+ return `<svg viewBox="0 0 100 130" role="img" aria-label="${esc(TYPES[t])}">${svgs[t]}</svg>`};
+const th=(q,w)=>'https://tse1.mm.bing.net/th?q='+encodeURIComponent(q)+'&w='+(w||400)+'&h='+(w||400)+'&c=7&rs=1&p=0';
+const amz=s=>'https://www.amazon.es/s?k='+encodeURIComponent(s);
+const ali=s=>'https://es.aliexpress.com/w/wholesale-'+encodeURIComponent(s.trim().replace(/\s+/g,'-'))+'.html?SortType=total_tranpro_desc';
+const gimg=s=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(s);
+const eby=s=>'https://www.ebay.es/sch/i.html?_nkw='+encodeURIComponent(s);
+const wlp=s=>'https://es.wallapop.com/app/search?keywords='+encodeURIComponent(s);
+function list(){
+ const q=st.q.trim().toLowerCase();
+ let l=items.filter(i=>(st.t==='all'||i.t===st.t)&&(!st.r||i.r===st.r)&&(!st.fo||fav.has(i.id))&&(!q||(i.n+' '+i.d+' '+TYPES[i.t]+' '+i.s).toLowerCase().includes(q)));
+ const f={pa:(a,b)=>a.a-b.a||a.b-b.b,pd:(a,b)=>b.b-a.b||b.a-a.a,rd:(a,b)=>b.r-a.r||b.b-a.b,ra:(a,b)=>a.r-b.r||a.a-b.a,n:(a,b)=>a.n.localeCompare(b.n,'es')}[st.sort];
+ return l.sort(f)}
+function render(){
+ const cnt={all:items.length};items.forEach(i=>cnt[i.t]=(cnt[i.t]||0)+1);
+ $('#chips').innerHTML=[['all','Todos'],...Object.entries(TYPES)].map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${st.t===k}">${esc(v)}<b>${cnt[k]||0}</b></button>`).join('');
+ $('#rf').innerHTML=[0,1,2,3,4,5].map(r=>`<button data-r="${r}" aria-pressed="${st.r===r}">${r?RAR[r]:'Cualquier rareza'}</button>`).join('');
+ const l=list();
+ $('#count').textContent=l.length+(l.length===1?' mechero':' mecheros');
+ $('#favN').textContent=fav.size;$('#favOnly').setAttribute('aria-pressed',st.fo);
+ $('#grid').innerHTML=l.length?l.map(i=>`<article class="card" data-id="${i.id}" tabindex="0"><div class="pic"><img class="ph" src="${photos[i.id]?.length?purl(photos[i.id][0]):th(i.s+' producto')}" alt="${esc(i.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">${icon(i.t)}<span class="rar r${i.r} r">${'★'.repeat(i.r)} ${RAR[i.r]}</span><button class="fv" data-f="${i.id}" aria-pressed="${fav.has(i.id)}" aria-label="Favorito">${fav.has(i.id)?'♥':'♡'}</button></div><div class="bd"><span class="ty">${esc(TYPES[i.t])}</span><h3>${esc(i.n)}</h3><div class="pr"><strong>${eur(i.a)} – ${eur(i.b)}</strong><span>aprox.</span></div></div></article>`).join(''):`<div class="empty">${st.fo&&!fav.size?'Aún no tienes favoritos. Toca ♡ en cualquier mechero.':'Ningún mechero con esos filtros.'}</div>`;
+ $('#q').value=st.q;$('#sort').value=st.sort;save()}
+function gal(i){const ph=photos[i.id]||[];
+ const pv=[['Amazon',i.s+' amazon',amz(i.s)],['AliExpress',i.s+' aliexpress',ali(i.s)],['Foto',i.s,gimg(i.s)],['eBay',i.s+' ebay',eby(i.s)]];
+ return `<div class="gal">${pv.map(([n,q,u])=>`<figure><a href="${u}" target="_blank" rel="noopener"><img src="${th(q,300)}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>${n}</figcaption></figure>`).join('')}${ph.map(a=>`<figure><img src="${purl(a)}" alt="" data-z="${esc(a)}">${DB&&ASSETS?`<button class="del" data-del="${esc(a)}" aria-label="Quitar foto">×</button>`:''}</figure>`).join('')}</div>`+
+ (DB&&ASSETS?`<div class="add"><label>＋ Añadir fotos<input type="file" id="up" accept="image/*" multiple></label><small>${ph.length?'':'Guarda una foto desde Google o la tienda y súbela aquí, o pégala (Ctrl+V).'}</small></div>`:'')}
+async function addFiles(files){
+ const i=cur;if(!i||!ASSETS||!DB)return;const ids=[...(photos[i]||[])];
+ const tip=document.querySelector('.add small');if(tip)tip.textContent='Subiendo…';
+ for(const f of files){if(!f.type.startsWith('image/'))continue;try{const r=await ASSETS.upload(f);ids.push(r.id)}catch(e){if(tip)tip.textContent='No se pudo subir: '+(e&&e.message||e)}}
+ photos[i]=ids;try{await DB.doc('fotos/'+i).set({item:i,ids})}catch(e){}
+ render();open(i)}
+async function delPhoto(a){const i=cur;photos[i]=(photos[i]||[]).filter(x=>x!==a);try{await DB.doc('fotos/'+i).set({item:i,ids:photos[i]});await ASSETS.delete(a)}catch(e){}render();open(i)}
+function open(id){
+ const i=items.find(x=>x.id===id);if(!i)return;
+ cur=id;const ph=photos[i.id]||[];
+ $('#dpic').innerHTML=icon(i.t)+`<img class="ph" src="${ph.length?purl(ph[0]):th(i.s+' producto',700)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
+ $('#dbd').innerHTML=`<span class="rar r${i.r}">${'★'.repeat(i.r)} ${RAR[i.r]}</span><h2>${esc(i.n)}</h2><p>${esc(i.d)}</p><div class="meta"><div><small>Tipo</small><b>${esc(TYPES[i.t])}</b></div><div><small>Precio aprox.</small><b>${eur(i.a)} – ${eur(i.b)}</b></div><div><small>Rareza</small><b>${i.r} de 5</b></div></div>${gal(i)}<a class="pics" href="${gimg(i.s)}" target="_blank" rel="noopener">Ver fotos reales en Google Imágenes</a><div class="shops"><a class="amz" href="${amz(i.s)}" target="_blank" rel="noopener">Amazon</a><a class="ali" href="${ali(i.s)}" target="_blank" rel="noopener">AliExpress</a><a class="eby" href="${eby(i.s)}" target="_blank" rel="noopener">eBay</a><a class="wlp" href="${wlp(i.s)}" target="_blank" rel="noopener">Wallapop</a></div><p class="tip">${i.r>=4?'Pieza buscada: compara también en eBay y Wallapop y desconfía de precios muy bajos (abundan las imitaciones).':i.a<10?'En AliExpress suele salir más barato en packs; en Amazon llega antes.':'Revisa que sea original y que incluya garantía.'}</p>`;
+ const d=$('#dlg');try{d.showModal()}catch(e){d.setAttribute('open','')}}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.t=b.dataset.t;render()}});
+$('#rf').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){st.r=+b.dataset.r;render()}});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;const p=e.target.selectionStart;render();e.target.focus();try{e.target.setSelectionRange(p,p)}catch(_){}});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#favOnly').addEventListener('click',()=>{st.fo=!st.fo;render()});
+$('#grid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){e.stopPropagation();fav.has(f.dataset.f)?fav.delete(f.dataset.f):fav.add(f.dataset.f);render();return}const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))open(e.target.dataset.id)});
+$('#dx').addEventListener('click',()=>{const d=$('#dlg');try{d.close()}catch(_){d.removeAttribute('open')}});
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('#dbd').addEventListener('change',e=>{if(e.target.id==='up'&&e.target.files.length)addFiles([...e.target.files])});
+$('#dbd').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){delPhoto(d.dataset.del);return}const z=e.target.closest('[data-z]');if(z){const Z=$('#zoom');Z.querySelector('img').src=z.src;Z.style.display='grid'}});
+$('#zoom').addEventListener('click',e=>e.currentTarget.style.display='none');
+document.addEventListener('paste',e=>{if(!$('#dlg').open)return;const f=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length){e.preventDefault();addFiles(f)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').style.display='none'});
+render();
+(async()=>{try{
+ if(!window.claude)return;
+ const [db,as]=await Promise.all([claude.use('db'),claude.use('assets')]);ASSETS=as;DB=db;
+ if(!db)return;
+ db.collection('fotos').onSnapshot(snap=>{const n={};for(const d of snap.docs){const v=d.data();if(v&&Array.isArray(v.ids))n[v.item||d.id]=v.ids.filter(x=>typeof x==='string')}photos=n;render();if(cur&&$('#dlg').open)open(cur)},()=>{});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
